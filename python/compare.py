@@ -3,11 +3,11 @@ import glob
 import os
 import numpy as np
 
-
+# Bit-exact check between golden & verilog results
 def compare(exp_path, act_path, label):
     expected = np.loadtxt(exp_path, dtype=np.int64)
     actual = np.loadtxt(act_path, dtype=np.int64)
-    if len(actual) != len(expected):
+    if len(actual) != len(expected): # check for missed or added outputs
         print(f"[{label}] FAIL: length mismatch (Verilog gave {len(actual)}, expected {len(expected)})")
         return False
     diff = actual - expected
@@ -23,14 +23,16 @@ def compare(exp_path, act_path, label):
 
 if "--all" in sys.argv:
     ok = True
-    for exp_path in sorted(glob.glob("../vectors/configs/exp_*.txt")):
-        name = os.path.basename(exp_path)[4:-4]
-        act_path = f"../vectors/configs/act_{name}.txt"
-        if not os.path.exists(act_path):
-            print(f"[{name}] MISSING: run run_all.sh first")
-            ok = False
-            continue
-        ok &= compare(exp_path, act_path, name)
+    for structure in ("direct", "transposed"):
+        for exp_path in sorted(glob.glob("../vectors/configs/exp_*.txt")):
+            name = os.path.basename(exp_path)[4:-4]
+            act_path = f"../vectors/configs/act_{structure}_{name}.txt"
+            label = f"{structure} {name}"
+            if not os.path.exists(act_path):
+                print(f"[{label}] MISSING: run run_all.sh first")
+                ok = False
+                continue
+            ok &= compare(exp_path, act_path, label)
 else:
     ok = compare("../vectors/expected.txt", "../vectors/actual.txt", "default")
 
