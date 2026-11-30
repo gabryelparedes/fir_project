@@ -11,7 +11,7 @@ def fir_fixed(x_int, h_int, F, out_bits = 19, rnd = False, sat = False):
     if rnd:
         acc = acc + (1 << (F-1))
     y = acc >> F
-    lo, hi = 2**(out_bits - 1), 2**(out_bits - 1) - 1
+    lo, hi = -2**(out_bits - 1), 2**(out_bits - 1) - 1
     if sat:
         return np.clip(y, lo, hi)
     return ((y - lo) % 2**out_bits) + lo
