@@ -1,0 +1,9 @@
+o19_trunc_wrap 16 17 19 0 0 vectors/coeffs.mem
+o19_round_wrap 16 17 19 1 0 vectors/coeffs.mem
+o17_trunc_wrap 16 17 17 0 0 vectors/coeffs.mem
+o17_round_sat 16 17 17 1 1 vectors/coeffs.mem
+o16_trunc_wrap 16 17 16 0 0 vectors/coeffs.mem
+o16_trunc_sat 16 17 16 0 1 vectors/coeffs.mem
+o16_round_wrap 16 17 16 1 0 vectors/coeffs.mem
+o16_round_sat 16 17 16 1 1 vectors/coeffs.mem
+c10_o19_trunc_wrap 10 11 19 0 0 vectors/coeffs_b10.mem

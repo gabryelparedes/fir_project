@@ -11,7 +11,7 @@ h_int, F = quantize(h, 16)
 N = len(h)
 
 L = 2**15
-n = np.arrange(L)
+n = np.arange(L)
 f0 = 997
 x = 0.999 * np.sin(2 * np.pi * f0 * n / fs)
 
@@ -20,7 +20,7 @@ y_ref = np.convolve(x,h)[:L]
 def snr_db(y_test, y_ref):
     keep = slice(N, None)
     err = y_test[keep] - y_ref[keep]
-    return 10 * np.log10(np.sum())
+    return 10 * np.log10(np.sum(y_ref[keep] ** 2) / np.sum(err ** 2))
 
 bit_widths = np.arange(8, 17)
 snr_trunc, snr_round = [], []

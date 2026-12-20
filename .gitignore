@@ -1,0 +1,18 @@
+# Simulator outputs (rebuilt by run_all.sh)
+sim
+sim_cfg
+*.vvp
+*.vcd
+vectors/actual.txt
+vectors/configs/act_*.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+.DS_Store
+
+# Synthesis outputs (rebuilt by synth/run_synth.sh)
+build/
